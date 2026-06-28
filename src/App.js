@@ -6,7 +6,7 @@ function App() {
   const [token, setToken] = useState(localStorage.getItem('token') || '');
   const [view, setView] = useState(token ? 'tasks' : 'login');
   const [tasks, setTasks] = useState([]);
-  const [form, setForm] = useState({ title: '', description: '', status: 'pending', priority: 'medium' });
+  const [form, setForm] = useState({ title: '', description: '', subject: 'General', status: 'pending', priority: 'medium' });
   const [editingId, setEditingId] = useState(null);
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
@@ -59,7 +59,7 @@ function App() {
       } else {
         await api.createTask(form, token);
       }
-      setForm({ title: '', description: '', status: 'pending', priority: 'medium' });
+      setForm({ title: '', description: '', subject: 'General', status: 'pending', priority: 'medium' });
       setEditingId(null);
       fetchTasks();
     } catch (err) {
@@ -81,6 +81,7 @@ function App() {
     setForm({ 
       title: task.title, 
       description: task.description || '', 
+      subject: task.subject || 'General', 
       status: task.status, 
       priority: task.priority 
     });
@@ -145,6 +146,11 @@ function App() {
           onChange={(e) => setForm({...form, description: e.target.value})} 
           rows={3}
         />
+        <input 
+          placeholder="Subject" 
+          value={form.subject} 
+          onChange={(e) => setForm({...form, subject: e.target.value})} 
+        />
         <div className="row">
           <select value={form.status} onChange={(e) => setForm({...form, status: e.target.value})}>
             <option value="pending">Pending</option>
@@ -183,6 +189,7 @@ function App() {
                 </div>
               </div>
               {task.description && <p className="desc">{task.description}</p>}
+              {task.subject && task.subject !== 'General' && <p className="subject">Subject: {task.subject}</p>}
               <div className="task-actions">
                 <button onClick={() => handleEdit(task)}>Edit</button>
                 <button onClick={() => handleDelete(task._id)} className="btn-danger">Delete</button>
