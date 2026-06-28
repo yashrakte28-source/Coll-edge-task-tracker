@@ -1,38 +1,66 @@
-.App {
-  text-align: center;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #333; line-height: 1.5; }
+.container { max-width: 800px; margin: 0 auto; padding: 20px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #e8eaed; }
+h1 { color: #1a73e8; font-size: 1.8rem; }
+h2 { font-size: 1.2rem; margin-bottom: 14px; color: #444; }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+/* Auth */
+.auth-box { max-width: 400px; margin: 80px auto; background: #fff; padding: 36px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; }
+.auth-box form { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+.auth-box input { padding: 12px 14px; border: 1px solid #dadce0; border-radius: 8px; font-size: 1rem; transition: border 0.2s; }
+.auth-box input:focus { outline: none; border-color: #1a73e8; }
+.auth-box button[type="submit"] { padding: 12px; background: #1a73e8; color: #fff; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; font-weight: 500; }
+.auth-box button[type="submit"]:hover { background: #1557b0; }
+.link { background: none; border: none; color: #1a73e8; cursor: pointer; text-decoration: underline; font-size: 0.95rem; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
+/* Task Form */
+.task-form { background: #fff; padding: 24px; border-radius: 12px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.task-form input, .task-form textarea, .task-form select { width: 100%; padding: 10px 12px; margin-bottom: 12px; border: 1px solid #dadce0; border-radius: 8px; font-size: 0.95rem; font-family: inherit; }
+.task-form input:focus, .task-form textarea:focus, .task-form select:focus { outline: none; border-color: #1a73e8; }
+.row { display: flex; gap: 12px; }
+.row select { flex: 1; }
+.form-actions { display: flex; gap: 10px; margin-top: 4px; }
+.form-actions button[type="submit"] { padding: 10px 24px; background: #1a73e8; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 0.95rem; font-weight: 500; }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
+/* Task List */
+.task-list { display: flex; flex-direction: column; gap: 14px; }
+.task-card { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-left: 5px solid #ccc; transition: transform 0.15s; }
+.task-card:hover { transform: translateY(-2px); }
+.task-card.high { border-left-color: #ea4335; }
+.task-card.medium { border-left-color: #fbbc04; }
+.task-card.low { border-left-color: #34a853; }
+.task-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 12px; }
+.task-header h3 { font-size: 1.1rem; color: #202124; flex: 1; }
+.badges { display: flex; gap: 6px; flex-shrink: 0; }
+.badge { padding: 4px 10px; border-radius: 12px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+.status-pending { background: #fef3c7; color: #92400e; }
+.status-in-progress { background: #dbeafe; color: #1e40af; }
+.status-completed { background: #d1fae5; color: #065f46; }
+.priority-high { background: #fee2e2; color: #991b1b; }
+.priority-medium { background: #fef3c7; color: #92400e; }
+.priority-low { background: #d1fae5; color: #065f46; }
+.desc { color: #5f6368; font-size: 0.9rem; margin-bottom: 10px; }
+.task-actions { display: flex; gap: 8px; margin-top: 12px; }
+.task-actions button { padding: 6px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 0.85rem; background: #e8f0fe; color: #1967d2; font-weight: 500; }
+.task-actions button:hover { background: #d2e3fc; }
+.task-actions .btn-danger { background: #fce8e8; color: #c5221f; }
+.task-actions .btn-danger:hover { background: #f9d2d2; }
 
-.App-link {
-  color: #61dafb;
-}
+/* Utilities */
+.btn-secondary { padding: 10px 18px; background: #f1f3f4; color: #444; border: 1px solid #dadce0; border-radius: 8px; cursor: pointer; font-size: 0.9rem; }
+.btn-secondary:hover { background: #e8eaed; }
+.error { color: #d93025; background: #fce8e8; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.9rem; border: 1px solid #f9d2d2; }
+.center { text-align: center; padding: 20px; color: #5f6368; }
+.empty { background: #fff; border-radius: 10px; padding: 30px; }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Responsive */
+@media (max-width: 600px) {
+  .container { padding: 12px; }
+  h1 { font-size: 1.5rem; }
+  .task-header { flex-direction: column; gap: 8px; }
+  .badges { align-self: flex-start; }
+  .row { flex-direction: column; gap: 0; }
+  .form-actions { flex-direction: column; }
+  .form-actions button { width: 100%; }
 }
